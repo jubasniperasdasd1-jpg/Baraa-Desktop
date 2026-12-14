@@ -160,6 +160,97 @@
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style id="app-theme">
+    /* ===== الوضع الفاتح لكل التطبيق (لا يؤثر على ملفات PDF) ===== */
+    html[data-t=light]{color-scheme:light}
+    html[data-t=dark]{color-scheme:dark}
+    html[data-t=light] body{background-color:#f4f6fa;color:#0f172a}
+    html[data-t=light] .glass-panel{background:rgba(255,255,255,.94);border-color:#d5dde8}
+    @media (min-width:1024px){ html[data-t=light] header.glass-panel,html[data-t=light] header nav{background:#ffffff!important;border-color:#d5dde8!important} }
+    html[data-t=light] .cad-grid{background-color:#f8fbff}
+    html[data-t=light] ::-webkit-scrollbar-track{background:#e8eef5}
+    html[data-t=light] ::-webkit-scrollbar-thumb{background:#b6c2d2}
+    html[data-t=light] .text-white{color:#0f172a}
+    html[data-t=light] .bg-amber-950\/95{background-color:#fef3c7}
+    html[data-t=light] .bg-emerald-950\/95{background-color:#d1fae5}
+    html[data-t=light] .bg-rose-950\/60{background-color:#ffe4e6}
+    html[data-t=light] .bg-rose-950\/95{background-color:#ffe4e6}
+    html[data-t=light] .bg-slate-700{background-color:rgba(219,227,238,1)}
+    html[data-t=light] .bg-slate-800{background-color:rgba(232,238,245,1)}
+    html[data-t=light] .bg-slate-800\/70{background-color:rgba(232,238,245,0.7)}
+    html[data-t=light] .bg-slate-800\/90{background-color:rgba(232,238,245,0.9)}
+    html[data-t=light] .bg-slate-900{background-color:rgba(255,255,255,1)}
+    html[data-t=light] .bg-slate-900\/40{background-color:rgba(255,255,255,0.7)}
+    html[data-t=light] .bg-slate-900\/60{background-color:rgba(255,255,255,0.7)}
+    html[data-t=light] .bg-slate-900\/80{background-color:rgba(255,255,255,0.8)}
+    html[data-t=light] .bg-slate-900\/90{background-color:rgba(255,255,255,0.9)}
+    html[data-t=light] .bg-slate-900\/95{background-color:rgba(255,255,255,0.95)}
+    html[data-t=light] .bg-slate-950{background-color:rgba(241,245,249,1)}
+    html[data-t=light] .bg-slate-950\/50{background-color:rgba(241,245,249,0.7)}
+    html[data-t=light] .bg-slate-950\/60{background-color:rgba(241,245,249,0.7)}
+    html[data-t=light] .bg-slate-950\/70{background-color:rgba(241,245,249,0.7)}
+    html[data-t=light] .bg-slate-950\/75{background-color:rgba(241,245,249,0.75)}
+    html[data-t=light] .bg-slate-950\/80{background-color:rgba(241,245,249,0.8)}
+    html[data-t=light] .border-slate-600{border-color:#94a3b8}
+    html[data-t=light] .border-slate-700{border-color:#cbd5e1}
+    html[data-t=light] .border-slate-700\/70{border-color:#cbd5e1}
+    html[data-t=light] .border-slate-700\/80{border-color:#cbd5e1}
+    html[data-t=light] .border-slate-800{border-color:#cbd5e1}
+    html[data-t=light] .divide-slate-800\/80 > * + *{border-color:#cbd5e1}
+    html[data-t=light] .placeholder-slate-500::placeholder{color:#64748b}
+    html[data-t=light] .text-amber-100{color:#92400e}
+    html[data-t=light] .text-amber-300{color:#92400e}
+    html[data-t=light] .text-amber-300\/90{color:#92400e}
+    html[data-t=light] .text-emerald-100{color:#047857}
+    html[data-t=light] .text-emerald-200{color:#047857}
+    html[data-t=light] .text-emerald-300{color:#047857}
+    html[data-t=light] .text-emerald-400{color:#047857}
+    html[data-t=light] .text-rose-100{color:#be123c}
+    html[data-t=light] .text-rose-300{color:#be123c}
+    html[data-t=light] .text-rose-400{color:#be123c}
+    html[data-t=light] .text-sky-100{color:#0369a1}
+    html[data-t=light] .text-sky-200{color:#0369a1}
+    html[data-t=light] .text-sky-300{color:#0369a1}
+    html[data-t=light] .text-sky-400{color:#0369a1}
+    html[data-t=light] .text-slate-100{color:#0f172a}
+    html[data-t=light] .text-slate-200{color:#1e293b}
+    html[data-t=light] .text-slate-300{color:#334155}
+    html[data-t=light] .text-slate-400{color:#475569}
+    html[data-t=light] .text-slate-500{color:#64748b}
+    html[data-t=light] .active\:bg-slate-700:active{background-color:rgba(219,227,238,1)}
+    html[data-t=light] .hover\:bg-rose-800:hover{background-color:#ffe4e6}
+    html[data-t=light] .hover\:bg-rose-800\/70:hover{background-color:#ffe4e6}
+    html[data-t=light] .hover\:bg-slate-700:hover{background-color:rgba(219,227,238,1)}
+    html[data-t=light] .hover\:bg-slate-800:hover{background-color:rgba(232,238,245,1)}
+    html[data-t=light] .hover\:bg-slate-800\/40:hover{background-color:rgba(232,238,245,0.7)}
+    html[data-t=light] .hover\:text-rose-300:hover{color:#be123c}
+    html[data-t=light] :is(.bg-amber-500,.bg-amber-600,.bg-emerald-500,.bg-emerald-600,.bg-orange-500,.bg-rose-600,.bg-sky-500,.bg-sky-600,.bg-yellow-500,.hover\:bg-amber-500,.hover\:bg-emerald-500,.hover\:bg-emerald-600,.hover\:bg-rose-500,.hover\:bg-rose-600,.hover\:bg-sky-500,.hover\:bg-sky-600,[class*="from-"]).text-white,html[data-t=light] :is(.bg-amber-500,.bg-amber-600,.bg-emerald-500,.bg-emerald-600,.bg-orange-500,.bg-rose-600,.bg-sky-500,.bg-sky-600,.bg-yellow-500,.hover\:bg-amber-500,.hover\:bg-emerald-500,.hover\:bg-emerald-600,.hover\:bg-rose-500,.hover\:bg-rose-600,.hover\:bg-sky-500,.hover\:bg-sky-600,[class*="from-"]) .text-white{color:#ffffff}
+    html[data-t=light] .fixed.inset-0[class*="bg-slate-9"]{background-color:rgba(15,23,42,.45)}
+    html[data-t=light] [style*="background:#0f172a"]{background:#ffffff!important}
+    html[data-t=light] #lock-screen{background-color:#f4f6fa}
+    html[data-t=light] svg [fill="rgba(15,23,42,0.65)"],html[data-t=light] svg [fill="rgba(15,23,42,0.68)"]{fill:#e8eef5}
+    html[data-t=light] .hm-inp{background:#ffffff;border-color:#cbd5e1;color:#0f172a}
+    html[data-t=light] svg text[fill="#fff"]{fill:#0f172a}
+    html[data-t=light] svg text[fill="#38bdf8"]{fill:#0369a1}
+    html[data-t=light] svg text[fill="#fde68a"]{fill:#92400e}
+    html[data-t=light] svg text[fill="#bae6fd"]{fill:#075985}
+    html[data-t=light] svg text[fill="#e2e8f0"],html[data-t=light] svg text[fill="#94a3b8"]{fill:#334155}
+    html[data-t=light] #active-blueprint-svg text[fill="#ffffff"],html[data-t=light] #active-blueprint-svg text[fill="#f8fafc"],html[data-t=light] #active-blueprint-svg text[fill="#f1f5f9"]{fill:#0f172a}
+  </style>
+  <script>
+    /* تطبيق الوضع المحفوظ قبل رسم الصفحة */
+    (function () {
+      var t = 'light';
+      try { if (localStorage.getItem('albaraa_home_theme') === 'dark') t = 'dark'; } catch (e) { }
+      document.documentElement.setAttribute('data-t', t);
+    })();
+    function toggleAppTheme() {
+      var t = document.documentElement.getAttribute('data-t') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-t', t);
+      try { localStorage.setItem('albaraa_home_theme', t); } catch (e) { }
+      if (typeof HM !== 'undefined') HM.syncTheme(t);
+    }
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -200,6 +291,7 @@
           <span>بيع شقة / محل</span>
         </button>
         <button onclick="PJ.open()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5"><span>🏢</span><span>المحاضر</span></button>
+        <button type="button" onclick="toggleAppTheme()" title="فاتح / داكن" aria-label="تبديل الوضع الفاتح والداكن" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm">🌓</button>
         <button onclick="printProjectSummary()" title="طباعة ملخص المشروع" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
           <span>🖨️</span>
           <span class="hidden sm:inline">طباعة</span>
@@ -356,7 +448,17 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div>
+<label class="block text-xs font-bold text-amber-300 mb-1">💰 عملة الفاتورة وصندوق الدفع</label>
+<select id="p-box" onchange="updatePurchaseRemainingHint()" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2.5 text-slate-100">
+<option value="USD">دولار — صندوق الدولار</option>
+<option value="SYP">ليرة سورية — صندوق الليرة</option>
+</select>
+<label class="flex items-center gap-2 mt-2 text-[11px] text-slate-400"><input type="checkbox" id="p-nobox" onchange="updatePurchaseRemainingHint()" /> لا تخصم من الصندوق</label>
+<div id="p-boxhint" class="text-[11px] mt-1 font-bold text-slate-400"></div>
+</div>
+
+<div class="grid grid-cols-2 gap-2.5">
               <div class="col-span-2">
                 <label class="block text-xs font-bold text-slate-300 mb-1">🏗️ الطابق والمرحلة المرتبطة</label>
                 <div class="grid grid-cols-2 gap-2">
@@ -882,10 +984,19 @@
         <input type="hidden" id="sup-purchase-id" />
         <div>
           <label class="block text-xs font-bold text-emerald-300 mb-1">المبلغ المسدد الآن للمورد *</label>
-          <input type="text" data-money inputmode="decimal" autocomplete="off" oninput="mnyInput(this)" id="sup-pay-amount" required
+          <input type="text" data-money inputmode="decimal" autocomplete="off" oninput="mnyInput(this);updateSupBoxHint()" id="sup-pay-amount" required
             class="w-full rounded-xl bg-slate-950 border border-emerald-500/50 px-3 py-2.5 text-emerald-300 font-extrabold" />
         </div>
-        <div class="flex justify-end gap-2 pt-2">
+        <div>
+<label class="block text-xs font-bold text-amber-300 mb-1">💰 الصندوق</label>
+<select id="sup-box" onchange="updateSupBoxHint()" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2.5 text-slate-100">
+<option value="USD">دولار — صندوق الدولار</option>
+<option value="SYP">ليرة سورية — صندوق الليرة</option>
+</select>
+<label class="flex items-center gap-2 mt-2 text-[11px] text-slate-400"><input type="checkbox" id="sup-nobox" onchange="updateSupBoxHint()" /> لا تخصم من الصندوق</label>
+<div id="sup-boxhint" class="text-[11px] mt-1 font-bold text-slate-400"></div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('modal-pay-supplier')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">إلغاء</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">✓ تأكيد السداد</button>
         </div>
@@ -1269,14 +1380,11 @@
     }
 
     function computeFinancials(st = state) {
-      let totalExpenses = 0;
-      let totalExpensesPaid = 0;
-      st.purchases.forEach(p => {
-        totalExpenses += Number(p.total) || 0;
-        totalExpensesPaid += Number(p.paid) || 0;
-      });
-      const supplierDebt = Math.max(0, totalExpenses - totalExpensesPaid);
-
+      const bc = baseCur(st);
+      const expenses = sumCur(st.purchases, p => p.total, st);
+      const expensesPaid = sumCur(st.purchases, p => p.paid, st);
+      const debts = sumCur(st.purchases, remOf, st);
+      const totalExpenses = expenses[bc], totalExpensesPaid = expensesPaid[bc], supplierDebt = debts[bc];
       let totalContracts = 0;
       let totalCollected = 0;
       let totalReceivables = 0;
@@ -1302,6 +1410,9 @@
       const cashbox = totalCapital + totalCollected - totalExpensesPaid;
 
       return {
+        expenses,
+        expensesPaid,
+        debts,
         totalExpenses,
         totalExpensesPaid,
         supplierDebt,
@@ -1321,8 +1432,8 @@
       document.getElementById('header-project-badge').textContent = (generalView ? '📊 لوحة عامة' : '🏢 ' + state.settings.projectName) + ' ▾';
 
       const f = computeFinancials();
-      document.getElementById('kpi-expenses').textContent = formatMoney(f.totalExpenses);
-      document.getElementById('kpi-supplier-debt').textContent = `ذمم للموردين: ${formatMoney(f.supplierDebt)}`;
+      document.getElementById('kpi-expenses').textContent = fm2(f.expenses);
+      document.getElementById('kpi-supplier-debt').textContent = `ذمم للموردين: ${fm2(f.debts)}`;
       document.getElementById('kpi-contracts').textContent = formatMoney(f.totalContracts);
       document.getElementById('kpi-units-sold').textContent = `${f.soldApts} شقة/مكتب · ${f.soldShops} محل`;
       document.getElementById('kpi-collected').textContent = formatMoney(f.totalCollected);
@@ -1362,7 +1473,7 @@
       const stageCosts = {};
       state.purchases.forEach(p => {
         if (p.stageId) {
-          stageCosts[p.stageId] = (stageCosts[p.stageId] || 0) + (Number(p.total) || 0);
+          (stageCosts[p.stageId] = stageCosts[p.stageId] || []).push(p);
         }
       });
 
@@ -1373,7 +1484,7 @@
           : st.status === 'in_progress'
             ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
             : 'bg-slate-800 text-slate-400 border-slate-700';
-        const cost = stageCosts[st.id] || 0;
+        const cost = stageCosts[st.id];
 
         return `
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
@@ -1385,7 +1496,7 @@
                 <span class="text-xs sm:text-sm font-extrabold text-white">${escapeHTML(st.name)}</span>
               </div>
               <div class="flex items-center gap-2">
-                ${cost > 0 ? `<span class="text-[11px] font-bold text-rose-300 bg-rose-500/10 px-2 py-0.5 rounded-lg border border-rose-500/25">المصروف: ${formatMoney(cost)}</span>` : ''}
+                ${cost ? `<span class="text-[11px] font-bold text-rose-300 bg-rose-500/10 px-2 py-0.5 rounded-lg border border-rose-500/25">المصروف: ${fm2(sumCur(cost, p => p.total))}</span>` : ''}
                 <select onchange="updateStageStatus(${st.id}, this.value)"
                   class="text-[11px] font-bold rounded-lg px-2 py-1 border focus:outline-none ${badgeStyle} bg-slate-950">
                   <option value="pending" ${st.status === 'pending' ? 'selected' : ''}>لم يبدأ</option>
@@ -1410,12 +1521,13 @@
       const catStats = {};
       let grandTotal = 0;
       state.purchases.forEach(p => {
-        const t = Number(p.total) || 0;
+        const t = curOfP(p) === baseCur() ? (Number(p.total) || 0) : 0;
         grandTotal += t;
         if (!catStats[p.category]) {
-          catStats[p.category] = { total: 0, count: 0, units: {} };
+          catStats[p.category] = { total: 0, count: 0, units: {}, list: [] };
         }
         catStats[p.category].total += t;
+        catStats[p.category].list.push(p);
         catStats[p.category].count += 1;
         const u = p.unit || 'وحدة';
         catStats[p.category].units[u] = (catStats[p.category].units[u] || 0) + (Number(p.qty) || 0);
@@ -1433,7 +1545,7 @@
             <div class="bg-slate-900/80 rounded-xl p-2.5 border border-slate-800">
               <div class="flex items-center justify-between text-xs mb-1">
                 <span class="font-extrabold text-slate-100">${cat.icon} ${cat.name} <span class="text-slate-400 font-normal">(${qtyText})</span></span>
-                <span class="font-extrabold text-amber-300 tabular-nums">${formatMoney(info.total)}</span>
+                <span class="font-extrabold text-amber-300 tabular-nums">${fm2(sumCur(info.list, p => p.total))}</span>
               </div>
               <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full ${cat.color} rounded-full" style="width: ${pct}%"></div>
@@ -1453,7 +1565,7 @@
           color: 'border-rose-500/35',
           title: `شراء ${p.itemName || cat.name} (${p.qty} ${p.unit})`,
           sub: p.supplier ? `المورد: ${p.supplier}` : 'فاتورة مشتريات',
-          amount: `-${formatMoney(p.total)}`,
+          amount: `-${money(p.total, curOfP(p))}`,
           amountClass: 'text-rose-400',
         });
       });
@@ -1651,8 +1763,54 @@
       const total = parseFloat(document.getElementById('p-total').value) || 0;
       const paid = parseFloat(document.getElementById('p-paid').value) || 0;
       const rem = Math.round((total - paid) * 100) / 100;
-      el.textContent = total > 0 ? (rem > 0 ? '⚠️ المتبقي ذمة للمورد: ' + formatMoney(rem) : rem === 0 ? '✓ مدفوعة بالكامل' : 'المدفوع أكبر من الإجمالي') : '';
+      el.textContent = total > 0 ? (rem > 0 ? '⚠️ المتبقي ذمة للمورد: ' + money(rem, formCur()) : rem === 0 ? '✓ مدفوعة بالكامل' : 'المدفوع أكبر من الإجمالي') : '';
       el.className = 'text-[11px] mt-1 font-bold ' + (rem > 0 ? 'text-rose-300' : 'text-emerald-300');
+      updatePurchaseBoxHint();
+    }
+    const baseCur = (st = state) => st.settings && st.settings.currency === 'ل.س' ? 'SYP' : 'USD';
+    const boxName = c => c === 'USD' ? 'صندوق الدولار' : 'صندوق الليرة';
+    const r2m = n => Math.round((n + Number.EPSILON) * 100) / 100;
+    const curOfP = (x, st = state) => x.cur || baseCur(st);
+    const money = (n, c) => WS.f(n, c);
+    const remOf = x => Math.max(0, (Number(x.total) || 0) - (Number(x.paid) || 0));
+    /* مجموع منفصل لكل عملة: لا نخلط الدولار بالليرة أبداً */
+    function sumCur(list, fn, st = state) {
+      const t = { USD: 0, SYP: 0 };
+      list.forEach(x => { const c = curOfP(x, st); t[c] = r2m(t[c] + (Number(fn(x)) || 0)); });
+      return t;
+    }
+    function fm2(t) {
+      const a = ['USD', 'SYP'].filter(c => t[c]).map(c => money(t[c], c));
+      return a.length ? a.join(' + ') : money(0, baseCur());
+    }
+    /* مجموع ما خرج من صندوق معيّن لقاء المشتريات في كل المحاضر */
+    function purchaseBoxOut(c) {
+      let t = 0;
+      projIndex.list.forEach(pj => {
+        let arr = [];
+        try { arr = pj.id === projIndex.active ? state.purchases : (JSON.parse(localStorage.getItem(projKey(pj.id)) || '{}').purchases || []); } catch (e) { }
+        arr.forEach(x => (x.bp || []).forEach(y => { if (y.box === c) t += Number(y.out) || 0; }));
+      });
+      return t;
+    }
+    const formCur = () => document.getElementById('p-box').value;
+    function boxHint(pre, amt) {
+      const c = document.getElementById(pre + '-box').value, el = document.getElementById(pre + '-boxhint');
+      el.textContent = document.getElementById(pre + '-nobox').checked || !(amt > 0) ? '' : 'يُخصم من ' + boxName(c) + ': ' + money(amt, c) + ' · رصيده الحالي ' + money(WS.box(c), c);
+    }
+    function updatePurchaseBoxHint() { boxHint('p', parseFloat(document.getElementById('p-paid').value) || 0); }
+    function updateSupBoxHint() { boxHint('sup', parseFloat(mnyUnf(document.getElementById('sup-pay-amount').value)) || 0); }
+    const boxPay = (amt, c, date) => ({ box: c, amt: r2m(amt), out: r2m(amt), date });
+    const boxLabel = list => [...new Set(list.flatMap(x => (x.bp || []).map(y => boxName(y.box))))].join(' + ');
+
+    function purchaseLog() {
+      const out = [];
+      projIndex.list.forEach(pj => {
+        let arr = [];
+        try { arr = pj.id === projIndex.active ? state.purchases : (JSON.parse(localStorage.getItem(projKey(pj.id)) || '{}').purchases || []); } catch (e) { }
+        arr.forEach(x => (x.bp || []).forEach(y => out.push({ ...y, pj: pj.id, name: x.supplier || x.itemName || '' })));
+      });
+      return out;
     }
     function purchaseGroup(id) {
       const p = state.purchases.find(x => x.id === id); if (!p) return [];
@@ -1668,6 +1826,9 @@
       document.getElementById('p-supplier').value = '';
       setStageValue('');
       document.getElementById('p-notes').value = '';
+      document.getElementById('p-box').value = baseCur();
+      document.getElementById('p-nobox').checked = false;
+      document.getElementById('p-box').disabled = false;
       updatePurchaseRemainingHint();
       document.getElementById('purchase-form-title').innerHTML = '<span>➕</span><span>تسجيل شراء مواد أو مصروف</span>';
       document.getElementById('btn-save-purchase').textContent = '💾 حفظ الفاتورة في السجل';
@@ -1687,14 +1848,25 @@
       const notes = document.getElementById('p-notes').value.trim();
 
       const old = editId ? purchaseGroup(editId) : [];
+      const cur = formCur(), nobox = document.getElementById('p-nobox').checked;
+      const oldPaid = r2m(old.reduce((t, x) => t + (Number(x.paid) || 0), 0));
+      let pays = old.flatMap(x => x.bp || []).map(y => ({ ...y, box: cur, out: y.amt }));
+      const delta = r2m(paid - oldPaid);
+      if (nobox) pays = [];
+      else if (delta > 0) pays = [...pays, boxPay(delta, cur, old.length ? todayISO() : date)];
+      else if (delta < 0) {
+        let cut = -delta;
+        pays = pays.slice().reverse().map(y => { const c = Math.min(cut, y.amt); cut = r2m(cut - c); return { ...y, amt: r2m(y.amt - c), out: r2m(y.amt - c) }; }).filter(y => y.amt > 0).reverse();
+      }
       const invoiceId = lines.length > 1 ? ((old[0] && old[0].invoiceId) || genId('inv')) : null;
       let left = paid;
       const recs = lines.map((l, i) => {
         const pl = Math.min(l.total, left); left = Math.round((left - pl) * 100) / 100;
-        const r = { id: (old[i] && old[i].id) || genId('pur'), category: l.category, date, itemName: l.itemName, qty: l.qty, unit: l.unit, unitPrice: l.unitPrice, total: l.total, paid: pl, supplier, stageId, notes };
+        const r = { id: (old[i] && old[i].id) || genId('pur'), category: l.category, date, itemName: l.itemName, qty: l.qty, unit: l.unit, unitPrice: l.unitPrice, total: l.total, paid: pl, cur, supplier, stageId, notes };
         if (invoiceId) r.invoiceId = invoiceId;
         return r;
       });
+      if (pays.length) recs[0].bp = pays;
       if (old.length) {
         const at = state.purchases.findIndex(x => x.id === old[0].id);
         const oldIds = new Set(old.map(x => x.id));
@@ -1703,7 +1875,7 @@
         showToast('تم تعديل الفاتورة بنجاح ✓', 'success');
       } else {
         state.purchases = [...recs, ...state.purchases];
-        showToast(lines.length > 1 ? `تم تسجيل فاتورة من ${lines.length} مواد بمبلغ ${formatMoney(total)} ✓` : `تم تسجيل شراء ${recs[0].itemName} بمبلغ ${formatMoney(total)} ✓`, 'success');
+        showToast(lines.length > 1 ? `تم تسجيل فاتورة من ${lines.length} مواد بمبلغ ${money(total, cur)} ✓` : `تم تسجيل شراء ${recs[0].itemName} بمبلغ ${money(total, cur)} ✓`, 'success');
       }
       saveState();
       resetPurchaseForm();
@@ -1722,7 +1894,10 @@
       document.getElementById('p-supplier').value = p.supplier || '';
       setStageValue(p.stageId || '');
       document.getElementById('p-notes').value = p.notes || '';
+      document.getElementById('p-box').value = curOfP(p);
+      document.getElementById('p-nobox').checked = !grp.some(x => (x.bp || []).length) && (Number(document.getElementById('p-paid').value) || 0) > 0;
       recalcInvoice();
+      updatePurchaseBoxHint();
       document.getElementById('purchase-form-title').innerHTML = '<span>✏️</span><span>تعديل فاتورة مشتريات</span>';
       document.getElementById('btn-save-purchase').textContent = '💾 حفظ التعديلات';
       document.getElementById('btn-cancel-edit-purchase').classList.remove('hidden');
@@ -1734,7 +1909,7 @@
       const p = grp[0], tot = grp.reduce((s, x) => s + (Number(x.total) || 0), 0);
       openConfirmModal(
         'حذف فاتورة المشتريات؟',
-        grp.length > 1 ? `سيتم حذف الفاتورة كاملة (${grp.length} مواد) بتاريخ ${p.date} ومبلغ ${formatMoney(tot)}.` : `هل تريد حذف فاتورة «${p.itemName}» بتاريخ ${p.date} ومبلغ ${formatMoney(p.total)}؟`,
+        grp.length > 1 ? `سيتم حذف الفاتورة كاملة (${grp.length} مواد) بتاريخ ${p.date} ومبلغ ${money(tot, curOfP(p))}.` : `هل تريد حذف فاتورة «${p.itemName}» بتاريخ ${p.date} ومبلغ ${money(p.total, curOfP(p))}؟`,
         () => {
           const ids = new Set(grp.map(x => x.id));
           state.purchases = state.purchases.filter(x => !ids.has(x.id));
@@ -1753,9 +1928,13 @@
       document.getElementById('sup-purchase-id').value = p.id;
       document.getElementById('sup-pay-info').innerHTML = `
         <div class="font-extrabold text-white">${grp.length > 1 ? '🧾 فاتورة (' + grp.length + ' مواد)' : escapeHTML(p.itemName)} ${p.supplier ? '— ' + escapeHTML(p.supplier) : ''}</div>
-        <div class="text-slate-400 mt-1">الإجمالي: <strong class="text-slate-200">${formatMoney(tot)}</strong> · المدفوع: <strong class="text-emerald-400">${formatMoney(pd)}</strong> · المتبقي: <strong class="text-rose-400">${formatMoney(rem)}</strong>
+        <div class="text-slate-400 mt-1">الإجمالي: <strong class="text-slate-200">${money(tot, curOfP(p))}</strong> · المدفوع: <strong class="text-emerald-400">${money(pd, curOfP(p))}</strong> · المتبقي: <strong class="text-rose-400">${money(rem, curOfP(p))}</strong>
       `;
       document.getElementById('sup-pay-amount').value = mnyFmt(rem);
+      document.getElementById('sup-box').value = curOfP(p);
+      document.getElementById('sup-box').disabled = true;
+      document.getElementById('sup-nobox').checked = false;
+      updateSupBoxHint();
       openModal('modal-pay-supplier');
     }
 
@@ -1766,6 +1945,9 @@
       const grp = purchaseGroup(id);
       if (!grp.length || amt <= 0) return;
       const paidTotal = amt;
+      const c = curOfP(grp[0]);
+      const due = r2m(grp.reduce((t, x) => t + remOf(x), 0));
+      if (!document.getElementById('sup-nobox').checked && Math.min(amt, due) > 0) grp[0].bp = [...(grp[0].bp || []), boxPay(Math.min(amt, due), c, todayISO())];
       for (const x of grp) {
         if (amt <= 0) break;
         const r = Math.max(0, (Number(x.total) || 0) - (Number(x.paid) || 0));
@@ -1775,7 +1957,7 @@
       closeModal('modal-pay-supplier');
       renderKPIsAndHeader();
       renderPurchasesTable();
-      showToast(`تم تسجيل سداد ${formatMoney(paidTotal - amt)} للمورد ✓`, 'success');
+      showToast(`تم تسجيل سداد ${money(paidTotal - amt, c)} للمورد ✓`, 'success');
     }
 
     function renderPurchasesTable() {
@@ -1797,23 +1979,24 @@
         return true;
       }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      const sumTotal = filtered.reduce((s, p) => s + (Number(p.total) || 0), 0);
-      const sumRem = filtered.reduce((s, p) => s + Math.max(0, (Number(p.total) || 0) - (Number(p.paid) || 0)), 0);
+      const sumTotal = sumCur(filtered, p => p.total);
+      const sumRem = sumCur(filtered, remOf), sumPaid = sumCur(filtered, p => p.paid);
 
       document.getElementById('purchases-filter-summary').innerHTML = `
         <span>عدد الفواتير المعروضة: <strong class="text-white">${filtered.length}</strong></span>
         <div class="flex items-center gap-3">
-          <span>الإجمالي: <strong class="text-amber-300">${formatMoney(sumTotal)}</strong></span>
-          <span>المتبقي للموردين: <strong class="text-rose-400">${formatMoney(sumRem)}</strong></span>
+          <span>الإجمالي: <strong class="text-amber-300">${fm2(sumTotal)}</strong></span>
+          <span>المدفوع: <strong class="text-emerald-400">${fm2(sumPaid)}</strong></span>
+          <span>المتبقي للموردين: <strong class="text-rose-400">${fm2(sumRem)}</strong></span>
         </div>
       `;
 
       const byFloor = {};
-      state.purchases.forEach(p => { const k = floorOfKey(p.stageId) || 'none'; byFloor[k] = (byFloor[k] || 0) + (Number(p.total) || 0); });
+      state.purchases.forEach(p => { const k = floorOfKey(p.stageId) || 'none'; (byFloor[k] = byFloor[k] || []).push(p); });
       const fcs = document.getElementById('floor-cost-summary');
       if (fcs) fcs.innerHTML = Object.keys(byFloor).map(k => {
         const nm = k === 'none' ? 'غير محدد' : k === 'legacy' ? 'مراحل سابقة' : (STAGE_FLOORS.find(f => f.k === k) || { name: k }).name;
-        return `<span class="shrink-0 rounded-lg bg-slate-900/90 border border-slate-700 px-2.5 py-1.5 text-slate-300">${nm}: <strong class="text-amber-300">${formatMoney(byFloor[k])}</strong></span>`;
+        return `<span class="shrink-0 rounded-lg bg-slate-900/90 border border-slate-700 px-2.5 py-1.5 text-slate-300">${nm}: <strong class="text-amber-300">${fm2(sumCur(byFloor[k], p => p.total))}</strong></span>`;
       }).join('');
 
       const tbody = document.getElementById('purchases-tbody');
@@ -1834,10 +2017,10 @@
               ${!grouped && p.notes ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(p.notes)}</div>` : ''}
             </td>
             <td class="p-2.5 whitespace-nowrap text-sky-300 font-bold tabular-nums">${p.qty} ${escapeHTML(p.unit)}${p.unitPrice ? `<div class="text-[10px] text-slate-500 font-normal">× ${formatMoney(p.unitPrice)}</div>` : ''}</td>
-            <td class="p-2.5 whitespace-nowrap font-extrabold text-amber-300 tabular-nums">${formatMoney(p.total)}</td>
+            <td class="p-2.5 whitespace-nowrap font-extrabold text-amber-300 tabular-nums">${money(p.total, curOfP(p))}</td>
             <td class="p-2.5 whitespace-nowrap">
-              ${grouped ? '' : `<div class="text-emerald-400 font-bold tabular-nums">دُفع: ${formatMoney(p.paid)}</div>
-              ${rem > 0 ? `<div class="text-rose-400 font-extrabold text-[11px] tabular-nums">متبقي: ${formatMoney(rem)}</div>` : `<span class="text-[10px] text-slate-500">مسدد ✓</span>`}`}
+              ${grouped ? '' : `<div class="text-emerald-400 font-bold tabular-nums">دُفع: ${money(p.paid, curOfP(p))}</div>${boxLabel([p]) ? `<div class="text-[10px] text-slate-400">من ${boxLabel([p])}</div>` : ''}
+              ${rem > 0 ? `<div class="text-rose-400 font-extrabold text-[11px] tabular-nums">متبقي: ${money(rem, curOfP(p))}</div>` : `<span class="text-[10px] text-slate-500">مسدد ✓</span>`}`}
             </td>
             <td class="p-2.5 text-slate-300">${grouped ? '' : escapeHTML(p.supplier || '—')}</td>
             <td class="p-2.5 whitespace-nowrap text-center">
@@ -1866,7 +2049,7 @@
                   <div class="font-extrabold text-amber-300">🧾 فاتورة · ${all.length} مواد · ${escapeHTML(first.date)} ${first.supplier ? '· ' + escapeHTML(first.supplier) : ''}</div>
                   ${stageLabel(first.stageId) ? `<div class="text-[11px] text-amber-300/90 mt-0.5">🏗️ ${escapeHTML(stageLabel(first.stageId))}</div>` : ''}
                   ${first.notes ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(first.notes)}</div>` : ''}
-                  <div class="text-[11px] mt-0.5 tabular-nums">الإجمالي: <strong class="text-amber-300">${formatMoney(tot)}</strong> · دُفع: <strong class="text-emerald-400">${formatMoney(pd)}</strong> · ${rem > 0 ? `متبقي: <strong class="text-rose-400">${formatMoney(rem)}</strong>` : '<span class="text-slate-400">مسدد ✓</span>'}</div>
+                  <div class="text-[11px] mt-0.5 tabular-nums">الإجمالي: <strong class="text-amber-300">${money(tot, curOfP(first))}</strong> · دُفع: <strong class="text-emerald-400">${money(pd, curOfP(first))}</strong>${boxLabel(all) ? ' (من ' + boxLabel(all) + ')' : ''} · ${rem > 0 ? `متبقي: <strong class="text-rose-400">${money(rem, curOfP(first))}</strong>` : '<span class="text-slate-400">مسدد ✓</span>'}</div>
                 </div>
                 <div class="inline-flex items-center gap-1">
                   ${rem > 0 ? `<button onclick="openPaySupplierModal('${first.id}')" class="px-2 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold transition">سداد</button>` : ''}
@@ -2794,7 +2977,7 @@
       const f = grp[0], area = document.getElementById('print-area');
       const tot = grp.reduce((s, x) => s + (Number(x.total) || 0), 0), pd = grp.reduce((s, x) => s + (Number(x.paid) || 0), 0), rem = Math.max(0, tot - pd);
       const th = 'padding:6px 8px;border:1px solid #cbd5e1;background:#f1f5f9;font-size:12px;text-align:right;', td = 'padding:6px 8px;border:1px solid #e2e8f0;font-size:12px;';
-      const rows = grp.map((x, i) => `<tr><td style="${td}text-align:center">${i + 1}</td><td style="${td}">${escapeHTML(x.itemName)}</td><td style="${td}white-space:nowrap">${x.qty} ${escapeHTML(x.unit)}</td><td style="${td}white-space:nowrap">${formatMoney(x.unitPrice || 0)}</td><td style="${td}white-space:nowrap;font-weight:800">${formatMoney(x.total)}</td></tr>`).join('');
+      const rows = grp.map((x, i) => `<tr><td style="${td}text-align:center">${i + 1}</td><td style="${td}">${escapeHTML(x.itemName)}</td><td style="${td}white-space:nowrap">${x.qty} ${escapeHTML(x.unit)}</td><td style="${td}white-space:nowrap">${money(x.unitPrice || 0, curOfP(x))}</td><td style="${td}white-space:nowrap;font-weight:800">${money(x.total, curOfP(x))}</td></tr>`).join('');
       area.innerHTML = `
         <div style="direction:rtl;font-family:Cairo,sans-serif;color:#0f172a;">
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d97706;padding-bottom:10px;margin-bottom:14px;">
@@ -2814,9 +2997,9 @@
           </table>
           <div style="display:flex;justify-content:flex-end;">
             <table style="border-collapse:collapse;min-width:55%;font-size:13px;">
-              <tr><td style="${td}background:#f8fafc"><b>إجمالي الفاتورة</b></td><td style="${td}font-weight:900">${formatMoney(tot)}</td></tr>
-              <tr><td style="${td}background:#f8fafc"><b>المدفوع</b></td><td style="${td}color:#047857;font-weight:800">${formatMoney(pd)}</td></tr>
-              <tr><td style="${td}background:#f8fafc"><b>المتبقي</b></td><td style="${td}color:${rem > 0 ? '#be123c' : '#047857'};font-weight:900">${rem > 0 ? formatMoney(rem) : 'مسدد بالكامل'}</td></tr>
+              <tr><td style="${td}background:#f8fafc"><b>إجمالي الفاتورة</b></td><td style="${td}font-weight:900">${money(tot, curOfP(grp[0]))}</td></tr>
+              <tr><td style="${td}background:#f8fafc"><b>المدفوع</b></td><td style="${td}color:#047857;font-weight:800">${money(pd, curOfP(grp[0]))}</td></tr>
+              <tr><td style="${td}background:#f8fafc"><b>المتبقي</b></td><td style="${td}color:${rem > 0 ? '#be123c' : '#047857'};font-weight:900">${rem > 0 ? money(rem, curOfP(grp[0])) : 'مسدد بالكامل'}</td></tr>
             </table>
           </div>
           ${f.notes ? `<div style="font-size:12px;margin-top:10px;color:#475569;"><b>ملاحظات:</b> ${escapeHTML(f.notes)}</div>` : ''}
@@ -2861,10 +3044,10 @@
     }
 
     function exportPurchasesCSV() {
-      const rows = [['التاريخ', 'الفئة', 'الوصف', 'الكمية', 'الوحدة', 'سعر الوحدة', 'الإجمالي', 'المدفوع', 'المتبقي للمورد', 'المورد', 'ملاحظات']];
+      const rows = [['العملة', 'التاريخ', 'الفئة', 'الوصف', 'الكمية', 'الوحدة', 'سعر الوحدة', 'الإجمالي', 'المدفوع', 'المتبقي للمورد', 'المورد', 'ملاحظات']];
       state.purchases.forEach(p => {
         const rem = Math.max(0, (Number(p.total) || 0) - (Number(p.paid) || 0));
-        rows.push([p.date, CATEGORIES[p.category]?.name || p.category, p.itemName, p.qty, p.unit, p.unitPrice, p.total, p.paid, rem, p.supplier, p.notes]);
+        rows.push([curOfP(p) === 'USD' ? 'دولار' : 'ليرة', p.date, CATEGORIES[p.category]?.name || p.category, p.itemName, p.qty, p.unit, p.unitPrice, p.total, p.paid, rem, p.supplier, p.notes]);
       });
       downloadCSV(`مشتريات_مكتب_البراء_${todayISO()}.csv`, rows);
       showToast('تم تصدير جدول المشتريات إلى Excel ✓', 'success');
@@ -2957,6 +3140,19 @@
       exportPrintAreaToPDF(`كشف_حساب_${(u.sale.buyer || u.name).replace(/[\\/:*?"<>|\s]+/g, '_')}_${todayISO()}.pdf`);
     }
 
+    /* كم صُرف على المحضر بالدولار وكم بالليرة (المدفوع فعلياً) */
+    function projectSpend(pid) {
+      let st = state;
+      if (pid !== projIndex.active) { try { st = JSON.parse(localStorage.getItem(projKey(pid)) || '{}'); } catch (e) { st = {}; } }
+      const pur = sumCur(st.purchases || [], p => p.paid, st), wk = { USD: 0, SYP: 0 };
+      (G.wpay || []).filter(y => !y.void && (y.proj || 'p1') === pid).forEach(y => { wk[y.box] = r2m(wk[y.box] + (Number(y.paid) || 0)); });
+      return { pur, wk, all: { USD: r2m(pur.USD + wk.USD), SYP: r2m(pur.SYP + wk.SYP) } };
+    }
+    function spendTableHTML() {
+      const x = projectSpend(projIndex.active), td = 'border:1px solid #cbd5e1; padding:6px; text-align:center;';
+      const row = (t, v, b) => `<tr style="${b ? 'background:#f1f5f9; font-weight:900;' : ''}"><td style="${td}">${t}</td><td style="${td}">${money(v.USD, 'USD')}</td><td style="${td}">${money(v.SYP, 'SYP')}</td></tr>`;
+      return `<h3 style="font-size:14px; font-weight:800; margin-bottom:8px;">المصروف على المشروع (المدفوع فعلياً)</h3><table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:20px;"><tr><th style="${td}">البند</th><th style="${td}">دولار</th><th style="${td}">ليرة سورية</th></tr>${row('المشتريات والمصاريف', x.pur)}${row('الورشات والموردون', x.wk)}${row('الإجمالي', x.all, true)}</table>`;
+    }
     function printProjectSummary() {
       const f = computeFinancials();
       const area = document.getElementById('print-area');
@@ -2973,13 +3169,14 @@
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; text-align:center; font-size:12px;">
-            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div>إجمالي المشتريات</div><strong style="font-size:16px;">${formatMoney(f.totalExpenses)}</strong></div>
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div>إجمالي المشتريات</div><strong style="font-size:16px;">${fm2(f.expenses)}</strong></div>
             <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div>إجمالي عقود البيع</div><strong style="font-size:16px;">${formatMoney(f.totalContracts)}</strong></div>
             <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div>المقبوض الفعلي</div><strong style="font-size:16px;">${formatMoney(f.totalCollected)}</strong></div>
             <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div>المتبقي على المشترين</div><strong style="font-size:16px;">${formatMoney(f.totalReceivables)}</strong></div>
           </div>
 
-          <h3 style="font-size:14px; font-weight:800; margin-bottom:8px;">ملخص المبيعات والذمم (${soldUnits.length} عقد):</h3>
+          ${spendTableHTML()}
+<h3 style="font-size:14px; font-weight:800; margin-bottom:8px;">ملخص المبيعات والذمم (${soldUnits.length} عقد):</h3>
           <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:20px;">
             <thead>
               <tr style="background:#f1f5f9;">
@@ -3020,7 +3217,7 @@
                   <td style="border:1px solid #cbd5e1; padding:6px;">${escapeHTML(p.date)}</td>
                   <td style="border:1px solid #cbd5e1; padding:6px;">${escapeHTML(p.itemName)}</td>
                   <td style="border:1px solid #cbd5e1; padding:6px;">${p.qty} ${escapeHTML(p.unit)}</td>
-                  <td style="border:1px solid #cbd5e1; padding:6px;">${formatMoney(p.total)}</td>
+                  <td style="border:1px solid #cbd5e1; padding:6px;">${money(p.total, curOfP(p))}</td>
                   <td style="border:1px solid #cbd5e1; padding:6px;">${escapeHTML(p.supplier || '—')}</td>
                 </tr>
               `).join('')}
@@ -3281,6 +3478,7 @@
           else if (m.kind === 'xfer') { if (m.box === c) b -= m.amount; if (m.to === c) b += m.toAmt; }
         });
         live(state.wpay).forEach(y => { if (y.box === c) b -= y.paid; });
+        b -= purchaseBoxOut(c);
         return r2(b);
       }
       const eq = (p, b, paid, rate) => b === p.cur ? r2(paid) : (p.cur === 'USD' ? r2(paid / rate) : r2(paid * rate));
@@ -3323,6 +3521,16 @@
           el.innerHTML = t;
           return;
         }
+        const misc = v('w-q') === '__misc', sw = g('w-supw'), aw = g('w-adv');
+        if (sw) sw.style.display = misc ? '' : 'none';
+        if (aw) aw.parentElement.style.display = misc ? 'none' : '';
+        if (misc) {
+          const mb = v('w-b'), tot = sum(pl, l => +l.amt || 0), rw0 = g('w-rw');
+          if (rw0) rw0.style.display = 'none';
+          pl.forEach((l, i) => { const slot = g('w-inf' + i); if (slot) slot.innerHTML = ''; });
+          el.innerHTML = (tot > 0 ? `إجمالي الدفعة: <b>${f(tot, mb)}</b> من صندوق ${cn(mb)}` : 'أدخل المبلغ') + (tot > 0 && box(mb) < tot ? `<br><span class="text-rose-300 font-bold">⚠️ رصيد صندوق ${cn(mb)} أقل من المبلغ (${f(box(mb), mb)})</span>` : '');
+          return;
+        }
         const p = P(v('w-q')); if (!p) { el.textContent = ''; return; }
         const b = v('w-b'), diff = b !== p.cur, r = +v('w-r'), rw = g('w-rw'), isAdv = v('w-adv') === '1';
         if (rw) rw.style.display = diff ? '' : 'none';
@@ -3349,8 +3557,8 @@
       function entryForm() {
         const tabs = [['pay', '💵 دفعة'], ['inv', '🧾 فاتورة'], ['in', '⬇️ إيداع'], ['dir', '👤 سحب المدير'], ['xfer', '🔄 صرف']];
         const tog = `<div class="flex gap-1.5 mb-3 overflow-x-auto">${tabs.map(t => `<button onclick="WS.mode('${t[0]}')" class="shrink-0 px-3 py-2 rounded-xl font-extrabold text-xs ${mode === t[0] ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">${t[1]}</button>`).join('')}</div>`;
-        if ((mode === 'pay' || mode === 'inv') && !state.workshops.length) return card('تسجيل حركة', tog + '<div class="text-sm text-amber-300">أضف ورشة أو مورد أولًا من البطاقة أدناه.</div>');
-        const party = F('الورشة / المورد', `<select id="w-q" onchange="WS.pv()" class="${inp}">${partyOpts()}</select>`, 'col-span-2');
+        if (mode === 'inv' && !state.workshops.length) return card('تسجيل حركة', tog + '<div class="text-sm text-amber-300">أضف ورشة أو مورد أولًا من البطاقة أدناه.</div>');
+        const party = F('الورشة / المورد', `<select id="w-q" onchange="WS.pv()" class="${inp}">${partyOpts()}${mode === 'pay' ? '<option value="__misc">🧾 موردون مختلفون (بدون ورشة)</option>' : ''}</select>`, 'col-span-2') + (mode === 'pay' ? `<div id="w-supw" class="col-span-2" style="display:none">${F('اسم المورد', `<input id="w-sup" class="${inp}" placeholder="اكتب اسم المورد">`)}</div>` : '');
         let body, title, act;
         if (mode === 'pay') {
           title = 'دفعة لورشة / مورد'; act = 'WS.pay()';
@@ -3372,9 +3580,11 @@
         state.wpay.forEach(y => { const key = y.grp || y.id; (groups[key] = groups[key] || []).push(y); });
         Object.values(groups).filter(ls => ls.some(inP)).forEach(ls => items.push({ k: 'pay', x: ls[0], ls, d: ls[0].date, t: ls[0].time || '' }));
         state.wcash.forEach(x => items.push({ k: 'cash', x, d: x.date, t: x.time || '' }));
+        purchaseLog().filter(x => lp === 'all' || x.pj === lp).forEach(x => items.push({ k: 'pur', x, d: x.date, t: '' }));
         items.sort((a, b) => (b.d || '').localeCompare(a.d || '') || (b.t || '').localeCompare(a.t || ''));
         return items.slice(0, 60).map(({ k, x, ls }) => {
-          const p = P(x.party), cur = p ? p.cur : 'USD';
+          if (k === 'pur') return `<div class="glass-panel rounded-xl p-3 text-xs">🧱 مشتريات ${escapeHTML(x.name)} — دفع <b class="text-emerald-300">${f(x.out, x.box)}</b><div class="text-slate-400 mt-1">${escapeHTML(x.date)} · ${escapeHTML(pn(x.pj))} · تُعدَّل من تبويب المشتريات</div></div>`;
+          const p = x.party === '__misc' ? { name: 'موردون مختلفون: ' + (x.sup || ''), cur: x.box } : P(x.party), cur = p ? p.cur : 'USD';
           let main, sub = x.date + (x.time ? ' · ' + fmtTime(x.time) : '');
           if (k === 'inv') { main = `🧾 ${escapeHTML(p ? p.name : '؟')} — استحقاق <b class="text-amber-300">${f(x.amount, cur)}</b>`; sub += ` · ${escapeHTML(pn(x.proj))}` + (x.desc ? ' · ' + escapeHTML(x.desc) : '') + (x.no ? ' · فاتورة ' + escapeHTML(x.no) : ''); }
           else if (k === 'pay') {
@@ -3397,7 +3607,7 @@
         const addW = `<details class="glass-panel rounded-2xl p-4"><summary class="font-extrabold text-amber-300 cursor-pointer">➕ إضافة ورشة / مورد مواد</summary><div class="grid grid-cols-2 gap-2.5 mt-3">${F('الاسم', `<input id="ws-n" class="${inp}" placeholder="نجار باطون / مركز مواد بناء...">`, 'col-span-2')}${F('النوع', `<select id="ws-k" class="${inp}"><option value="w">ورشة</option><option value="s">مورد / مركز مواد</option></select>`)}${F('عملة الاتفاق', `<select id="ws-c" class="${inp}"><option value="USD">دولار $</option><option value="SYP">ليرة سورية</option></select>`)}</div>${sbtn('إضافة', 'WS.addW()')}</details>`;
         const flt = `<select onchange="WS.lp(this.value)" class="${inp} !py-1.5 mb-3"><option value="all">كل المحاضر</option>${PJL().map(p => `<option value="${p.id}" ${lp === p.id ? 'selected' : ''}>${escapeHTML(p.name || 'بدون اسم')}</option>`).join('')}</select>`;
         root.innerHTML = `<div class="space-y-4">${kp}${entryForm()}${addW}${card('سجل الحركات', flt + `<div class="space-y-2">${rows()}</div>`)}</div>`;
-        if (mode === 'pay' && state.workshops.length) drawLines(); else pv();
+        if (mode === 'pay') drawLines(); else pv();
       }
 
       return {
@@ -3432,6 +3642,15 @@
         pay() {
           ensure(); const p = P(v('w-q')), b = v('w-b'), r = +v('w-r'), d = v('w-d'), diff = p && b !== p.cur, isAdv = v('w-adv') === '1';
           const ls = pl.filter(l => +l.amt > 0);
+          if (v('w-q') === '__misc') {
+            const sup = v('w-sup');
+            if (!sup) return showToast('اكتب اسم المورد', 'warn');
+            if (!ls.length || !d) return showToast('أكمل المبلغ', 'warn');
+            const g0 = uid();
+            ls.forEach(l => state.wpay.push({ id: uid(), grp: g0, proj: l.proj, date: d, party: '__misc', sup, box: b, paid: r2(+l.amt), rate: 0, eq: r2(+l.amt), note: v('w-n'), time: v('w-t') || nowHM(), adv: false }));
+            pl = null; ack = false;
+            return done('تم حفظ الدفعة', `دفعة ${f(sum(ls, l => +l.amt), b)} — مورد: ${sup} ← ` + ls.map(l => pn(l.proj)).join('، '));
+          }
           if (!p || !ls.length || !d || (diff && !(r > 0))) return showToast('أكمل المبلغ' + (diff ? ' وسعر الصرف' : ''), 'warn');
           /* لا يُسمح بدفع أكثر من المستحق على المحضر: نخفّض الدفعة إلى المستحق ونحوّل الباقي لمحضر آخر ليؤكده المستخدم */
           if (!ack && !isAdv) for (let i = 0; i < pl.length; i++) {
@@ -3506,12 +3725,11 @@
       const live = a => (a || []).filter(x => !x.void);
       const sum = (a, fn) => Math.round(a.reduce((t, x) => t + fn(x), 0) * 100) / 100;
       const f = (n, c) => WS.f(n, c);
-      function oldPurch(pid) {
-        try {
-          const arr = pid === projIndex.active ? state.purchases : JSON.parse(localStorage.getItem(projKey(pid)) || '{}').purchases;
-          return sum(arr || [], p => +p.total || 0);
-        } catch (e) { return 0; }
-      }
+      const spendBox = id => {
+        const x = projectSpend(id);
+        const row = (t, v) => `<div class="flex justify-between gap-2 text-xs"><span class="text-slate-400">${t}</span><span class="font-black tabular-nums">${f(v.USD, 'USD')} · ${f(v.SYP, 'SYP')}</span></div>`;
+        return `<div class="rounded-xl border border-amber-500/40 p-3 space-y-1.5"><div class="font-extrabold text-amber-300 text-sm">💰 المصروف على المحضر</div>${row('المشتريات والمصاريف', x.pur)}${row('الورشات والموردون', x.wk)}${row('<b>الإجمالي</b>', x.all)}</div>`;
+      };
       return {
         render() {
           const root = g('pr-root'); if (!root) return;
@@ -3519,7 +3737,7 @@
             const id = pj.id, isA = id === projIndex.active;
             const pays = live(G.wpay).filter(y => (y.proj || 'p1') === id), invs = live(G.winv).filter(i => (i.proj || 'p1') === id);
             const curOf = pid => { const w = G.workshops.find(x => x.id === pid); return w ? w.cur : 'USD'; };
-            const eqBy = c => sum(pays.filter(y => curOf(y.party) === c), y => y.eq);
+            const eqBy = c => sum(pays.filter(y => (y.party === '__misc' ? y.box : curOf(y.party)) === c), y => y.eq);
             const actBy = c => sum(pays.filter(y => y.box === c), y => y.paid);
             const invBy = c => sum(invs.filter(i => curOf(i.party) === c), i => i.amount);
             const line = (t, fn) => `<div class="flex justify-between gap-2 text-xs"><span class="text-slate-400">${t}</span><span class="font-black tabular-nums text-left">${fn('USD')}<br>${fn('SYP')}</span></div>`;
@@ -3528,8 +3746,8 @@
               if (!ps.length && !iv) return '';
               const e = sum(ps, y => y.eq), act = ['USD', 'SYP'].map(c => [c, sum(ps.filter(y => y.box === c), y => y.paid)]).filter(x => x[1] > 0).map(x => f(x[1], x[0])).join(' + ');
               return `<div class="flex justify-between gap-2 text-xs border-t border-slate-800 pt-1.5"><span>${p.kind === 's' ? '🏪' : '👷'} ${escapeHTML(p.name)}</span><span class="text-left tabular-nums"><b class="text-emerald-300">${f(e, p.cur)}</b>${act ? `<div class="text-slate-400">${act}</div>` : ''}<div class="text-slate-400">المتبقي ${f(iv - e, p.cur)}</div></span></div>`;
-            }).join('');
-            return `<details class="glass-panel rounded-2xl p-4" ${isA ? 'open' : ''}><summary class="cursor-pointer font-extrabold flex justify-between gap-2"><span>🏗️ ${escapeHTML(pj.name || 'بدون اسم')}${isA ? ' <span class="text-[11px] text-amber-300">(المفتوح)</span>' : ''}</span></summary><div class="space-y-2 mt-3">${line('الصرف على الورشات والموردين (بعملة الاتفاق)', c => f(eqBy(c), c))}${line('المدفوع فعليًا من الصندوق', c => f(actBy(c), c))}${line('استحقاقات مسجلة', c => f(invBy(c), c))}<div class="flex justify-between text-xs"><span class="text-slate-400">مشتريات ومصاريف (النظام القديم)</span><span class="font-black">${formatMoney(oldPurch(id))}</span></div>${parties || '<div class="text-xs text-slate-400">لا حركات على هذا المحضر بعد</div>'}${isA ? '' : `<button onclick="PJ.go('${id}')" class="w-full py-2 rounded-xl bg-sky-600 font-extrabold text-xs mt-1">فتح هذا المحضر</button>`}</div></details>`;
+            }).join('') + pays.filter(y => y.party === '__misc').map(y => `<div class="flex justify-between gap-2 text-xs border-t border-slate-800 pt-1.5"><span>🧾 ${escapeHTML(y.sup || '')} <span class="text-slate-400">(موردون مختلفون · ${escapeHTML(y.date)})</span></span><b class="text-emerald-300 tabular-nums">${f(y.paid, y.box)}</b></div>`).join('');
+            return `<details class="glass-panel rounded-2xl p-4" ${isA ? 'open' : ''}><summary class="cursor-pointer font-extrabold flex justify-between gap-2"><span>🏗️ ${escapeHTML(pj.name || 'بدون اسم')}${isA ? ' <span class="text-[11px] text-amber-300">(المفتوح)</span>' : ''}</span></summary><div class="space-y-2 mt-3">${line('الصرف على الورشات والموردين (بعملة الاتفاق)', c => f(eqBy(c), c))}${line('المدفوع فعليًا من الصندوق', c => f(actBy(c), c))}${line('استحقاقات مسجلة', c => f(invBy(c), c))}${spendBox(id)}${parties || '<div class="text-xs text-slate-400">لا حركات على هذا المحضر بعد</div>'}${isA ? '' : `<button onclick="PJ.go('${id}')" class="w-full py-2 rounded-xl bg-sky-600 font-extrabold text-xs mt-1">فتح هذا المحضر</button>`}</div></details>`;
           }).join('') + '</div>';
         },
       };
@@ -3778,13 +3996,13 @@
           if (generalView) { HM.renderGeneral(root); return; }
           const debt = c => sum(G.workshops.filter(p => p.cur === c), p => Math.max(WS.bal(p), 0));
           const dirs = c => sum(live(G.wcash).filter(m => m.kind === 'dir' && m.box === c), m => m.amount);
-          const purch = sum(state.purchases || [], p => +p.total || 0), sold = state.units.filter(u => u.sale).length;
+          const purch = sumCur(state.purchases || [], p => p.total), sold = state.units.filter(u => u.sale).length;
           const cards = [
             card('💵', 'صندوق الدولار', one(WS.box('USD'), 'USD'), 'workshops'),
             card('🪙', 'صندوق الليرة', one(WS.box('SYP'), 'SYP'), 'workshops'),
             card('👷', 'ذمم الورشات والموردين', two(debt, true), 'parties'),
             card('👤', 'سحوبات المدير', two(dirs, false), 'workshops'),
-            card('🧱', 'مشتريات المحضر', `<div class="hm-cv s">${formatMoney(purch)}</div>`, 'purchases'),
+            card('🧱', 'مشتريات المحضر', `<div class="hm-cv s">${fm2(purch)}</div>`, 'purchases'),
             card('🏠', 'المبيعات', `<div class="hm-cv s">${sold} / ${state.units.length} وحدة</div>`, 'units'),
             card('🏗️', 'المحاضر والصرف', '<div class="hm-cv s">التفاصيل</div>', 'projects'),
             card('⚙️', 'التمويل والإعدادات', '<div class="hm-cv s">التفاصيل</div>', 'settings'),
@@ -3800,18 +4018,19 @@
             card('🪙', 'صندوق الليرة', one(WS.box('SYP'), 'SYP'), 'workshops'),
             card('👷', 'ذمم الورشات والموردين', two(debt, true), 'parties'),
             card('👤', 'سحوبات المدير', two(dirs, false), 'workshops'),
-            card('🧱', 'مشتريات كل المحاضر', D.lines(t => t.exp), 'projects'),
+            card('🧱', 'مشتريات كل المحاضر', `<div class="hm-cv s">${fm2({ USD: D.rows.reduce((t, r) => t + r.fin.expenses.USD, 0), SYP: D.rows.reduce((t, r) => t + r.fin.expenses.SYP, 0) })}</div>`, 'projects'),
             card('🏠', 'المبيعات (كل المحاضر)', `<div class="hm-cv s">${D.sold} / ${D.total} وحدة</div>`, 'projects'),
             card('💰', 'المحصّل من المشترين', D.lines(t => t.col), 'projects'),
             card('⏳', 'المتبقي على المشترين', D.lines(t => t.rec), 'projects'),
             card('🏗️', 'المحاضر والصرف', '<div class="hm-cv s">التفاصيل</div>', 'projects'),
             card('⚙️', 'التمويل والإعدادات', '<div class="hm-cv s">التفاصيل</div>', 'settings'),
           ].join('');
-          const list = D.rows.map(r => `<button onclick="PJ.go('${r.pj.id}')" class="hm-card" style="width:100%;flex-direction:row;justify-content:space-between;padding:.7rem .9rem;text-align:right"><span class="hm-ct">🏢 ${escapeHTML(r.pj.name || 'بدون اسم')}</span><span style="text-align:left" class="hm-cv s"><div>مشتريات: ${D.fc(r.fin.totalExpenses, r.cur)}</div><div>مباع: ${r.sold} / ${r.total} · محصّل: ${D.fc(r.fin.totalCollected, r.cur)}</div></span></button>`).join('');
+          const list = D.rows.map(r => `<button onclick="PJ.go('${r.pj.id}')" class="hm-card" style="width:100%;flex-direction:row;justify-content:space-between;padding:.7rem .9rem;text-align:right"><span class="hm-ct">🏢 ${escapeHTML(r.pj.name || 'بدون اسم')}</span><span style="text-align:left" class="hm-cv s"><div>مشتريات: ${fm2(r.fin.expenses)}</div><div>مباع: ${r.sold} / ${r.total} · محصّل: ${D.fc(r.fin.totalCollected, r.cur)}</div></span></button>`).join('');
           const btns = B.filter(b => b[2] !== 'purchases' && b[2] !== 'units');
           root.innerHTML = `<div class="hm" data-t="${theme}"><div class="hm-top"><div class="hm-pn" onclick="PJ.open()">📊 لوحة عامة ▾</div><button class="hm-tg" onclick="HM.toggle()">${theme === 'light' ? '🌙 داكن' : '☀️ فاتح'}</button></div><div class="hm-btns">${btns.map(b => `<button class="hm-b ${b[1] ? 'o' : ''}" onclick="HM.act('${b[2]}')">${b[0]}</button>`).join('')}</div><div class="hm-cards">${cards}</div><div class="hm-ct" style="margin:.9rem .2rem .5rem;text-align:right">🏢 المحاضر (اضغط للدخول)</div><div style="display:grid;gap:.6rem;padding-bottom:70px">${list}</div><button class="hm-fab" onclick="HM.act('pay')">+</button></div>`;
         },
-        toggle() { theme = theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem(TK, theme); } catch (e) { } HM.render(); },
+        toggle() { toggleAppTheme(); },
+        syncTheme(t) { theme = t; HM.render(); },
         go(tab) { switchMainTab(tab); window.scrollTo(0, 0); },
         act(k) {
           if (k === 'pay' || k === 'inv') { switchMainTab('workshops'); WS.mode(k); window.scrollTo(0, 0); }
@@ -3851,11 +4070,12 @@
           const li = (t, sub) => `<div style="padding:5px 0;border-bottom:1px solid #cbd5e1;font-size:12px">${t}<div style="color:#64748b;font-size:11px">${sub}</div></div>`;
           const rows = [
             ...inv.slice().sort(byT).map(x => li(`🧾 ${escapeHTML(wname(x.party))} — استحقاق <b>${fm(x.amount, wcur(x.party))}</b>`, tp(x) + escapeHTML(pname(x.proj)) + (x.desc ? ' · ' + escapeHTML(x.desc) : ''))),
-            ...pay.slice().sort(byT).map(x => li(`${x.adv ? '🤝' : '💵'} ${escapeHTML(wname(x.party))} — ${x.adv ? 'سلفة' : 'دفع'} <b>${fm(x.paid, x.box)}</b>`, tp(x) + escapeHTML(pname(x.proj)) + (x.rate ? ' · سعر ' + x.rate + ' · يعادل ' + fm(x.eq, wcur(x.party)) : ''))),
+            ...pay.slice().sort(byT).map(x => li(`${x.adv ? '🤝' : '💵'} ${escapeHTML(x.party === '__misc' ? 'موردون مختلفون: ' + (x.sup || '') : wname(x.party))} — ${x.adv ? 'سلفة' : 'دفع'} <b>${fm(x.paid, x.box)}</b>`, tp(x) + escapeHTML(pname(x.proj)) + (x.rate ? ' · سعر ' + x.rate + ' · يعادل ' + fm(x.eq, wcur(x.party)) : ''))),
             ...cash.slice().sort(byT).map(x => li(`${x.kind === 'in' ? '⬇️ إيداع' : x.kind === 'dir' ? '👤 سحب المدير' : '🔄 تحويل صرف'} <b>${fm(x.amount, x.box)}</b>${x.kind === 'xfer' ? ' ← ' + fm(x.toAmt, x.to) : ''}`, tp(x) + escapeHTML(x.note || ''))),
+            ...purchaseLog().filter(x => x.date === d).map(x => li(`🧱 مشتريات ${escapeHTML(x.name)} — دفع <b>${fm(x.out, x.box)}</b>`, escapeHTML(pname(x.pj)))),
           ].join('');
           const tot = ['USD', 'SYP'].map(c => `<div style="font-size:12px"><b>${c === 'USD' ? 'الدولار' : 'الليرة'}:</b> مدفوع للورشات ${fm(sum(pay.filter(x => x.box === c), x => x.paid), c)} · سحب المدير ${fm(sum(cash.filter(x => x.kind === 'dir' && x.box === c), x => x.amount), c)} · إيداع ${fm(sum(cash.filter(x => x.kind === 'in' && x.box === c), x => x.amount), c)}</div>`).join('');
-          const html = `<div dir="rtl" style="font-family:Cairo,sans-serif;color:#0f172a"><h2 style="margin:0">مكتب البراء للمقاولات</h2><h3 style="margin:4px 0">الحركة اليومية — ${d}</h3><div style="margin:6px 0">${tot}</div>${rows || '<div style="padding:8px">لا توجد حركات في هذا اليوم</div>'}<div style="font-size:11px;color:#64748b;margin-top:6px">يشمل حركات الورشات والصندوقين فقط (لا تشمل تبويب المشتريات القديم).</div></div>`;
+          const html = `<div dir="rtl" style="font-family:Cairo,sans-serif;color:#0f172a"><h2 style="margin:0">مكتب البراء للمقاولات</h2><h3 style="margin:4px 0">الحركة اليومية — ${d}</h3><div style="margin:6px 0">${tot}</div>${rows || '<div style="padding:8px">لا توجد حركات في هذا اليوم</div>'}<div style="font-size:11px;color:#64748b;margin-top:6px">يشمل حركات الورشات والصندوقين فقط (ومدفوعات المشتريات المخصومة من الصندوقين).</div></div>`;
           lastPrint = { html, name: `الحركة_اليومية_${d}.pdf` };
           g('hd-out').innerHTML = `<div style="background:#fff;border-radius:12px;padding:10px">${html}</div><button onclick="HM.pdf()" class="w-full mt-3 py-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold">📄 تصدير PDF</button>`;
         },
